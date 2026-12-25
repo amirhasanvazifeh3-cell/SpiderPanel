@@ -1,384 +1,208 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="fa" dir="rtl" class="dark">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Spider Panel Login</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<title>پاسارگارد | ورود به پنل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700;900&display=swap" rel="stylesheet"/>
-
-<script>
-tailwind.config = {
-    darkMode: "class",
-    theme: {
-        extend: {
-            colors: {
-                "on-surface": "#e2e2e2",
-                "on-surface-variant": "#94a3b8",
-                "background": "#000000"
-            },
-            fontFamily: {
-                "headline-lg": ["Inter"],
-                "body-sm": ["Inter"],
-                "body-lg": ["Inter"],
-                "code-label": ["JetBrains Mono"]
-            }
-        }
-    }
-}
-</script>
-
 <style>
-/* Prevent zoom on all devices */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body {
-    touch-action: pan-y;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-    -webkit-touch-callout: none;
-}
-* {
-    touch-action: pan-y;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
-    -webkit-touch-callout: none;
-}
-/* استایل کلی و پس‌زمینه */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    user-select: none !important;
-    -webkit-user-select: none !important;
-}
-
-input, textarea, select {
-    user-select: text;
-    -webkit-user-select: text;
-}
-
-.password-mask-input {
-    color: transparent !important;
-    -webkit-text-fill-color: transparent !important;
-    caret-color: #ffffff;
-    font-family: 'JetBrains Mono', monospace !important;
-}
-.password-mask-input::placeholder {
-    color: #6b7280 !important;
-    -webkit-text-fill-color: #6b7280 !important;
-    font-family: 'Inter', sans-serif !important;
-}
-.password-mask {
-    position: absolute;
-    z-index: 2;
-    left: 3rem;
-    right: 1rem;
-    top: 50%;
-    transform: translateY(-50%);
+    height: 100%;
+    width: 100%;
+    background-color: #09090b;
+    color: #fafafa;
+    font-family: 'Vazirmatn', 'Inter', system-ui, -apple-system, sans-serif;
     overflow: hidden;
-    color: #ffffff;
-    font: 500 14px/1 'JetBrains Mono', monospace;
-    white-space: pre;
-    pointer-events: none;
+    -webkit-font-smoothing: antialiased;
 }
-
 body {
-    background-color: #000000 !important;
-    color: #e2e2e2 !important;
-    min-height: 100vh;
-    width: 100vw;
-    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     position: relative;
-    font-family: 'Inter', sans-serif;
+    background-image:
+        radial-gradient(circle at 50% -10%, rgba(37, 99, 235, 0.18), transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(99, 102, 241, 0.10), transparent 45%);
 }
-
-/* کانتینر مجسمه در سمت چپ */
-.hero-container {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    top: 0;
-    width: 60vw;
-    max-width: 900px;
+.pg-login-card {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 16px;
+    padding: 32px 28px;
+    background: #111318;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255,255,255,0.03) inset;
     display: flex;
-    justify-content: flex-start;
-    align-items: flex-end;
-    pointer-events: none;
-    z-index: 1; /* در لایه زیرین باکس لاگین قرار می‌گیرد */
+    flex-direction: column;
+    gap: 24px;
+    transition: opacity 0.25s ease, transform 0.25s ease;
 }
-
-/* تصویر مجسمه */
-.hero-statue {
-    height: 98vh;
-    max-height: 100%;
-    width: auto;
-    object-fit: contain;
-    object-position: bottom left;
-    opacity: 0.92;
-    image-rendering: pixelated;
-    -webkit-mask-image: linear-gradient(90deg, #000 65%, transparent 100%);
-    mask-image: linear-gradient(90deg, #000 65%, transparent 100%);
+.pg-login-card.login-success-out {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
 }
-
-/* هاله دایره‌ای دور سر مجسمه */
-.hero-halo {
-    position: absolute;
-    left: 14%;
-    top: 6%;
-    width: clamp(280px, 34vw, 550px);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    z-index: 0;
-    animation: breathe 7s ease-in-out infinite;
-}
-
-@keyframes breathe {
-    0%, 100% { opacity: 0.4; transform: scale(1); }
-    50% { opacity: 0.85; transform: scale(1.02); }
-}
-
-/* کلمه عمودی SPIDER روی مجسمه */
-.hero-vertical-text {
-    position: absolute;
-    top: 50%;
-    left: 38%;
-    transform: translateY(-50%);
-    writing-mode: vertical-rl;
-    text-orientation: upright;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: clamp(1.4rem, 2.2vw, 2.4rem);
-    font-weight: 900;
-    letter-spacing: 0.45em;
-    color: rgba(255, 255, 255, 0.7);
-    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
-    z-index: 2;
-}
-
-/* کادر مینیمال گوشه بالا راست */
-.badge-bar {
-    position: absolute;
-    top: 24px;
-    right: 24px;
+.pg-brand {
     display: flex;
-    gap: 12px;
-    font-size: 0.75rem;
-    font-family: 'JetBrains Mono', monospace;
-    color: rgba(255, 255, 255, 0.5);
-    z-index: 20;
-    letter-spacing: 0.1em;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
 }
-
-.badge-item {
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    padding: 4px 10px;
-    border-radius: 4px;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(8px);
+.pg-brand img {
+    width: 64px;
+    height: 64px;
+    filter: drop-shadow(0 8px 20px rgba(37, 99, 235, 0.35));
 }
-
-/* کارت شیشه‌ای لاگین */
-.glass-card {
-    background: rgba(10, 10, 15, 0.65) !important;
-    backdrop-filter: blur(24px) saturate(180%) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8) !important;
+.pg-brand h1 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #ffffff;
 }
-
-/* ورودی فرم */
-.input-glass {
-    background-color: rgba(0, 0, 0, 0.5) !important;
-    border: 1px solid rgba(255, 255, 255, 0.15) !important;
-    color: #e2e2e2 !important;
-    caret-color: #e2e2e2 !important;
-    transition: all 0.3s ease;
+.pg-brand p {
+    font-size: 13px;
+    color: #94a3b8;
+    font-weight: 400;
 }
-
-.input-glass:focus {
-    border-color: rgba(255, 255, 255, 0.6) !important;
-    box-shadow: 0 0 12px rgba(255, 255, 255, 0.15) !important;
-    outline: none;
-}
-
-/* دکمه ورود */
-.btn-submit {
-    background-color: #ffffff !important;
-    color: #000000 !important;
-    transition: all 0.25s ease;
-}
-
-.btn-submit:hover {
-    background-color: #e2e2e2 !important;
-    transform: translateY(-1px);
-    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.2);
-}
-
-.btn-submit:active {
-    transform: translateY(0);
-}
-
-/* پیغام خطا */
 .error-msg {
-    background: rgba(255, 180, 171, 0.1);
-    border: 1px solid rgba(255, 180, 171, 0.3);
-    color: #ffb4ab;
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
     padding: 10px 14px;
-    border-radius: 12px;
+    border-radius: 10px;
     font-size: 13px;
     display: none;
     align-items: center;
     gap: 8px;
 }
 .error-msg.show { display: flex; }
-.error-msg.show { animation: loginErrorIn .42s cubic-bezier(.22,1,.36,1) both; }
-@keyframes loginErrorIn { 0%{opacity:0;transform:translateY(-7px);filter:blur(3px)} 65%{opacity:1;transform:translateY(1px);filter:blur(0)} 100%{opacity:1;transform:none} }
-.glass-card.login-success-out { animation: loginSuccessOut .22s ease both; }
-@keyframes loginSuccessOut { to{opacity:0;transform:translateY(-5px) scale(.985);filter:blur(4px)} }
-
-/* رفتار اختصاصی نسخه موبایل */
-@media (max-width: 768px) {
-    .hero-container {
-        width: 100vw;
-        max-width: none;
-        opacity: 0.45; /* مات‌تر برای خوانایی بهتر فرم روی موبایل */
-        justify-content: center;
-    }
-    .hero-statue {
-        object-position: center bottom;
-        height: 85vh;
-        -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
-        mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
-    }
-    .hero-halo {
-        left: 50%;
-        transform: translateX(-50%);
-        top: 10%;
-        width: 320px;
-    }
-    .hero-vertical-text {
-        left: 15%;
-        opacity: 0.35;
-    }
-    .badge-bar {
-        top: 16px;
-        right: 16px;
-        font-size: 0.65rem;
-    }
+.pg-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
-
-/* Prevent Android/iOS blue touch highlight on tap. Keep focus styling under our control. */
-html, body, button, a, input, select, textarea, summary,
-[role="button"], [tabindex], .btn, .btn-p, .btn-g, .btn-r, .btn-b, .btn-gr, .btn-glass,
-.nav-item, .nav-accordion-head, .spd-acc-head, .bot-tab, .bot-acc-head, .tab, .scn-tab,
-.cfg-copy-btn, .theme-dot, .lang-btn, .login-btn {
-  -webkit-tap-highlight-color: transparent !important;
-  -webkit-touch-callout: none;
+.pg-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
-
-/* Remove the native blue touch/focus flash while retaining keyboard focus visibility. */
-button, a, summary, [role="button"], .btn, .nav-item, .nav-accordion-head, .spd-acc-head,
-.bot-tab, .bot-acc-head, .tab, .scn-tab, .cfg-copy-btn, .theme-dot, .lang-btn, .login-btn {
-  outline: none;
+.pg-field label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #cbd5e1;
 }
-
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
-[role="button"]:focus-visible, [tabindex]:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+.pg-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
 }
-
+.pg-input-wrap .material-symbols-outlined {
+    position: absolute;
+    right: 14px;
+    color: #64748b;
+    font-size: 20px;
+    pointer-events: none;
+}
+.pg-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 42px 0 14px;
+    background: #09090b;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    direction: ltr;
+    text-align: left;
+}
+.pg-input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+.pg-input::placeholder {
+    color: #64748b;
+    direction: rtl;
+    text-align: right;
+}
+.pg-btn {
+    width: 100%;
+    height: 44px;
+    margin-top: 4px;
+    border: none;
+    border-radius: 10px;
+    background: #2563eb;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+.pg-btn:hover {
+    background: #1d4ed8;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+}
+.pg-btn:active { transform: translateY(1px); }
+.pg-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+.hidden { display: none !important; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.animate-spin { animation: spin 0.9s linear infinite; }
+.pg-foot {
+    text-align: center;
+    font-size: 12px;
+    color: #52525b;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
 </style>
 </head>
-<body class="h-screen w-screen overflow-hidden flex items-center justify-center relative">
+<body>
 
-<!-- نوار شناور بالا (بدون کلید release) -->
-<div class="badge-bar">
-    <span class="badge-item">★ 2026</span>
-    <span class="badge-item">SPIDER</span>
-</div>
-
-<!-- بک‌گراند: مجسمه دایترد و هاله (در سمت چپ) -->
-<div class="hero-container">
-    <div class="hero-halo"></div>
-    <span class="hero-vertical-text">SPIDER</span>
-    <img class="hero-statue" src="/static/img/hero.png" alt="Spider Statue Background">
-</div>
-
-<!-- باکس ورود (روی مجسمه و لایه z-10) -->
-<div class="glass-card rounded-3xl w-full max-w-md p-8 mx-4 flex flex-col gap-6 shadow-2xl z-10 relative">
-    <!-- Header -->
-    <div class="flex flex-col items-center gap-2 text-center">
-        <img src="/static/spider-logo.svg" alt="Spider" onerror="this.style.display='none'" style="width:96px;height:96px;margin-bottom:2px">
-        <h1 class="text-2xl font-bold tracking-wider text-white">SPIDER PANEL</h1>
-        <p class="text-xs text-on-surface-variant font-medium">High Performance Panel</p>
+<div class="pg-login-card glass-card">
+    <div class="pg-brand">
+        <img src="/static/spider-logo.svg" alt="PasarGuard" onerror="this.style.display='none'">
+        <h1>پاسارگارد</h1>
+        <p>برای ورود به داشبورد مدیریت رمز عبور را وارد کنید</p>
     </div>
 
-    <!-- Error -->
     <div class="error-msg" id="error-msg">
         <span class="material-symbols-outlined" style="font-size:18px;">error</span>
         <span id="error-text"></span>
     </div>
 
-    <!-- Form -->
-    <form class="flex flex-col gap-4" id="login-form">
-        <div class="flex flex-col gap-2">
-            <label class="font-code-label text-xs text-on-surface-variant tracking-wider" for="password">PASSWORD</label>
-            <div class="relative">
-                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 20px;">lock</span>
-                <input class="input-glass password-mask-input w-full rounded-2xl py-3 pl-12 pr-4 text-sm text-white placeholder:text-gray-500 font-sans" id="password" placeholder="Enter password" type="password" autofocus required/>
-                <span class="password-mask" id="password-mask" aria-hidden="true"></span>
+    <form class="pg-form" id="login-form">
+        <div class="pg-field">
+            <label for="password">رمز عبور</label>
+            <div class="pg-input-wrap">
+                <span class="material-symbols-outlined">lock</span>
+                <input class="pg-input" id="password" placeholder="رمز عبور پنل را وارد کنید" type="password" autofocus required autocomplete="current-password"/>
             </div>
         </div>
-        
-        <button class="mt-2 btn-submit font-bold py-3.5 rounded-2xl flex items-center justify-center gap-2 text-sm" id="loginBtn" type="submit">
-            <span id="btn-text" class="flex items-center gap-2">Sign In <span class="material-symbols-outlined" style="font-size: 18px;">arrow_forward</span></span>
-            <span id="btn-spinner" class="hidden"><span class="material-symbols-outlined animate-spin" style="font-size: 18px;">progress_activity</span></span>
+
+        <button class="pg-btn" id="loginBtn" type="submit">
+            <span id="btn-text" style="display:flex;align-items:center;gap:6px;">ورود به پنل <span class="material-symbols-outlined" style="font-size:18px;">login</span></span>
+            <span id="btn-spinner" class="hidden"><span class="material-symbols-outlined animate-spin" style="font-size:18px;">progress_activity</span></span>
         </button>
     </form>
+
+    <div class="pg-foot">PasarGuard Panel</div>
 </div>
 
-<!-- لاجیک احراز هویت -->
 <script>
-var passwordInput = document.getElementById('password');
-var passwordMask = document.getElementById('password-mask');
-var loginAudioContext = null;
-function loginTone(kind) {
-    try {
-        var AudioCtor = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtor) return;
-        if (!loginAudioContext) loginAudioContext = new AudioCtor();
-        if (loginAudioContext.state === 'suspended') loginAudioContext.resume().catch(function(){});
-        if (kind === 'unlock') return;
-        var notes = kind === 'success' ? [[660,0,.11],[880,.09,.16]] : [[330,0,.12],[220,.11,.18]];
-        notes.forEach(function(note) {
-            var osc = loginAudioContext.createOscillator();
-            var gain = loginAudioContext.createGain();
-            var start = loginAudioContext.currentTime + note[1];
-            osc.type = kind === 'success' ? 'sine' : 'triangle';
-            osc.frequency.setValueAtTime(note[0], start);
-            gain.gain.setValueAtTime(.0001, start);
-            gain.gain.linearRampToValueAtTime(.036, start + .012);
-            gain.gain.exponentialRampToValueAtTime(.0001, start + note[2]);
-            osc.connect(gain); gain.connect(loginAudioContext.destination);
-            osc.start(start); osc.stop(start + note[2] + .015);
-        });
-    } catch (_) {}
-}
-function syncPasswordMask() {
-    if (passwordInput && passwordMask) passwordMask.textContent = '*'.repeat(passwordInput.value.length);
-}
-passwordInput.addEventListener('input', syncPasswordMask);
-passwordInput.addEventListener('change', syncPasswordMask);
-setTimeout(syncPasswordMask, 0);
-
 document.getElementById('login-form').addEventListener('submit', async function(e) {
     e.preventDefault();
-    loginTone('unlock');
     var btn = document.getElementById('loginBtn');
     var btnText = document.getElementById('btn-text');
     var btnSpinner = document.getElementById('btn-spinner');
@@ -398,16 +222,12 @@ document.getElementById('login-form').addEventListener('submit', async function(
         });
         if (!r.ok) {
             var d = await r.json().catch(function() { return {}; });
-            throw new Error(d.detail || 'Login failed');
+            throw new Error(d.detail || 'رمز عبور اشتباه است');
         }
-        loginTone('success');
-        // Keep the visual transition optional: an absent animation target must
-        // never turn a successful authentication response into a login error.
         var loginCard = document.querySelector('.glass-card');
         if (loginCard) loginCard.classList.add('login-success-out');
-        setTimeout(function() { location.href = '/spider'; }, 240);
+        setTimeout(function() { location.href = '/dashboard'; }, 220);
     } catch(ex) {
-        loginTone('error');
         errText.textContent = ex.message;
         errDiv.classList.add('show');
         btn.disabled = false;
@@ -415,31 +235,6 @@ document.getElementById('login-form').addEventListener('submit', async function(
         btnSpinner.classList.add('hidden');
     }
 });
-</script>
-
-<!-- جلوگیری از زوم یا کپی ناخواسته -->
-<script>
-document.addEventListener('wheel', function(e) { if(e.ctrlKey || e.metaKey) e.preventDefault(); }, {passive:false});
-document.addEventListener('keydown', function(e) {
-    if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].indexOf(e.key) >= 0) e.preventDefault();
-    if ((e.ctrlKey || e.metaKey) && (e.key || '').toLowerCase() === 'c' && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '')) e.preventDefault();
-});
-['copy', 'cut', 'contextmenu', 'selectstart', 'dragstart'].forEach(function(x) {
-    document.addEventListener(x, function(e) {
-        if (!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target || {}).tagName || '')) e.preventDefault();
-    });
-});
-['touchstart', 'touchmove'].forEach(function(x) {
-    document.addEventListener(x, function(e) {
-        if (e.touches.length > 1) {
-            e.preventDefault();
-            e.stopPropagation();
-        }
-    }, {passive:false});
-});
-document.addEventListener('gesturestart', function(e) { e.preventDefault(); });
-document.addEventListener('gesturechange', function(e) { e.preventDefault(); });
-document.addEventListener('gestureend', function(e) { e.preventDefault(); });
 </script>
 </body>
 </html>
