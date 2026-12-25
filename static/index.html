@@ -1582,66 +1582,66 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <style id="pasarguard-theme-override">
-/* ═══════════ PASARGUARD EXACT UI THEME OVERRIDE ═══════════ */
+/* ═══════════ EXACT PASARGUARD UI THEME (#1b1b1d / #29292b / #507cbd) ═══════════ */
 :root, [data-theme="dark"] {
-  --teal: #3b82f6 !important;
-  --blue: #3b82f6 !important;
-  --spider-blue: #3b82f6 !important;
-  --spider-purple: #6366f1 !important;
+  --teal: #507cbd !important;
+  --blue: #507cbd !important;
+  --spider-blue: #507cbd !important;
+  --spider-purple: #6488c7 !important;
   --spider-red: #ef4444 !important;
-  --neon: #3b82f6 !important;
-  --neon2: #60a5fa !important;
-  --purple: #6366f1 !important;
-  --green: #10b981 !important;
+  --neon: #507cbd !important;
+  --neon2: #6488c7 !important;
+  --purple: #6488c7 !important;
+  --green: #22c55e !important;
   --red: #ef4444 !important;
   --gold: #f59e0b !important;
-  --success: #10b981 !important;
+  --success: #22c55e !important;
   --warning: #f59e0b !important;
   --danger: #ef4444 !important;
-  --bg: #09090b !important;
-  --bg2: #0c0d12 !important;
-  --bg3: #18181b !important;
-  --txt: #fafafa !important;
-  --txt2: #a1a1aa !important;
-  --glass: #111318 !important;
-  --surface-glass: #111318 !important;
-  --grad1: #2563eb !important;
-  --grad2: #4f46e5 !important;
-  --grad: linear-gradient(135deg, #2563eb, #4f46e5) !important;
-  --gradient: linear-gradient(90deg, #2563eb, #3b82f6) !important;
-  --border: rgba(255, 255, 255, 0.08) !important;
-  --tab-bg: #2563eb !important;
-  --tab-color: #ffffff !important;
-  --nav-bg: rgba(59, 130, 246, 0.14) !important;
-  --nav-color: #60a5fa !important;
-  --border-glow: rgba(59, 130, 246, 0.45) !important;
-  --input-glow: rgba(59, 130, 246, 0.18) !important;
-  --line: rgba(255, 255, 255, 0.10) !important;
-  --input-bg: #09090b !important;
-  --text-primary: #fafafa !important;
-  --text-secondary: #a1a1aa !important;
-  --r: 12px !important;
-  --radius: 12px !important;
-  --radius-lg: 14px !important;
+  --bg: #1b1b1d !important;
+  --bg2: #1b1b1d !important;
+  --bg3: #28282b !important;
+  --txt: #f4f4f5 !important;
+  --txt2: #9b9ba1 !important;
+  --glass: #222225 !important;
+  --surface-glass: #222225 !important;
+  --grad1: #507cbd !important;
+  --grad2: #3f6bb0 !important;
+  --grad: linear-gradient(135deg, #507cbd, #3f6bb0) !important;
+  --gradient: linear-gradient(90deg, #507cbd, #6488c7) !important;
+  --border: #2f2f34 !important;
+  --tab-bg: #507cbd !important;
+  --tab-color: #141820 !important;
+  --nav-bg: rgba(80, 124, 189, 0.16) !important;
+  --nav-color: #7ca4df !important;
+  --border-glow: rgba(80, 124, 189, 0.45) !important;
+  --input-glow: rgba(80, 124, 189, 0.20) !important;
+  --line: #2f2f34 !important;
+  --input-bg: #29292b !important;
+  --text-primary: #f4f4f5 !important;
+  --text-secondary: #9b9ba1 !important;
+  --r: 10px !important;
+  --radius: 10px !important;
+  --radius-lg: 12px !important;
 }
 [data-theme="light"] {
-  --teal: #2563eb !important;
-  --blue: #2563eb !important;
-  --neon: #2563eb !important;
-  --neon2: #3b82f6 !important;
+  --teal: #507cbd !important;
+  --blue: #507cbd !important;
+  --neon: #507cbd !important;
+  --neon2: #3f6bb0 !important;
   --bg: #f8fafc !important;
   --bg2: #ffffff !important;
   --bg3: #f1f5f9 !important;
   --txt: #0f172a !important;
-  --txt2: #475569 !important;
+  --txt2: #64748b !important;
   --glass: #ffffff !important;
   --surface-glass: #ffffff !important;
   --border: #e2e8f0 !important;
-  --nav-bg: rgba(37, 99, 235, 0.10) !important;
-  --nav-color: #2563eb !important;
-  --input-bg: #ffffff !important;
+  --nav-bg: rgba(80, 124, 189, 0.12) !important;
+  --nav-color: #507cbd !important;
+  --input-bg: #f1f5f9 !important;
   --text-primary: #0f172a !important;
-  --text-secondary: #475569 !important;
+  --text-secondary: #64748b !important;
 }
 html, body {
   font-family: 'Vazirmatn', 'Inter', system-ui, -apple-system, sans-serif !important;
@@ -1649,9 +1649,9 @@ html, body {
   color: var(--txt) !important;
 }
 .sidebar {
-  background: #0c0d12 !important;
+  background: #18181a !important;
   background-image: none !important;
-  border-left: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-left: 1px solid #2c2c30 !important;
 }
 [data-theme="light"] .sidebar {
   background: #ffffff !important;
@@ -1663,20 +1663,22 @@ html, body {
   border-bottom: 1px solid var(--border) !important;
 }
 .sb-brand img {
-  width: 42px !important;
-  height: 42px !important;
+  width: 44px !important;
+  height: 44px !important;
+  object-fit: contain !important;
 }
+[data-theme="light"] .sb-brand img { filter: invert(1); }
 .sb-brand-t {
   font-weight: 800 !important;
   font-size: 18px !important;
   letter-spacing: 0 !important;
   color: var(--txt) !important;
 }
-.sb-brand-t span { color: #3b82f6 !important; }
+.sb-brand-t span { color: #507cbd !important; }
 .sb-brand-s {
   font-size: 10px !important;
   letter-spacing: 0.14em !important;
-  color: #64748b !important;
+  color: #9b9ba1 !important;
   font-weight: 600 !important;
 }
 .nav-item {
@@ -1686,27 +1688,28 @@ html, body {
   transition: background-color 0.18s ease, color 0.18s ease !important;
 }
 .nav-item.active {
-  background: rgba(59, 130, 246, 0.15) !important;
-  color: #60a5fa !important;
-  border: 1px solid rgba(59, 130, 246, 0.28) !important;
-}
-[data-theme="light"] .nav-item.active {
-  background: rgba(37, 99, 235, 0.10) !important;
-  color: #2563eb !important;
+  background: rgba(80, 124, 189, 0.18) !important;
+  color: #7ca4df !important;
+  border: 1px solid rgba(80, 124, 189, 0.35) !important;
 }
 .topbar {
-  background: rgba(9, 9, 11, 0.85) !important;
-  backdrop-filter: blur(12px) !important;
+  background: rgba(27, 27, 29, 0.92) !important;
+  backdrop-filter: blur(10px) !important;
   border-bottom: 1px solid var(--border) !important;
 }
-[data-theme="light"] .topbar {
-  background: rgba(255, 255, 255, 0.88) !important;
-}
-.panel, .card, .stat-card, .user-card, .modal-card, .modal-box {
+[data-theme="light"] .topbar { background: rgba(255, 255, 255, 0.92) !important; }
+.panel, .card, .stat-card, .user-card {
   background: var(--glass) !important;
   border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+/* Modal styled to match PasarGuard Add User modal (#1b1b1d bg, #29292b inputs, #507cbd action) */
+.modal-card, .modal-box, .modal-content {
+  background: #1b1b1d !important;
+  border: 1px solid #2f2f34 !important;
   border-radius: 14px !important;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.22) !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65) !important;
 }
 .panel-h {
   border-bottom: 1px solid var(--border) !important;
@@ -1717,22 +1720,27 @@ html, body {
   font-weight: 700 !important;
 }
 .btn-primary, .add-icon-btn, button.primary {
-  background: #2563eb !important;
-  color: #ffffff !important;
-  border-color: #2563eb !important;
+  background: #507cbd !important;
+  color: #141820 !important;
+  font-weight: 700 !important;
+  border-color: #507cbd !important;
+  border-radius: 10px !important;
 }
 .btn-primary:hover, .add-icon-btn:hover {
-  background: #1d4ed8 !important;
+  background: #5e89ca !important;
 }
 input, select, textarea {
+  background-color: var(--input-bg) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--txt) !important;
   font-family: 'Vazirmatn', 'Inter', sans-serif !important;
   border-radius: 10px !important;
 }
 input:focus, select:focus, textarea:focus {
-  border-color: #3b82f6 !important;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18) !important;
+  border-color: #507cbd !important;
+  box-shadow: 0 0 0 2px rgba(80, 124, 189, 0.22) !important;
 }
-.sb-foot .dot { background: #10b981 !important; box-shadow: 0 0 8px rgba(16, 185, 129, 0.6) !important; }
+.sb-foot .dot { background: #22c55e !important; box-shadow: 0 0 8px rgba(34, 197, 94, 0.55) !important; }
 
 /* Maintenance Page Box */
 .pg-maint-box {
@@ -1747,10 +1755,10 @@ input:focus, select:focus, textarea:focus {
 .pg-maint-icon {
   width: 72px;
   height: 72px;
-  border-radius: 20px;
-  background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.30);
-  color: #f59e0b;
+  border-radius: 16px;
+  background: rgba(80, 124, 189, 0.14);
+  border: 1px solid rgba(80, 124, 189, 0.32);
+  color: #7ca4df;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1774,9 +1782,9 @@ input:focus, select:focus, textarea:focus {
   border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
-  background: rgba(59, 130, 246, 0.14);
-  color: #60a5fa;
-  border: 1px solid rgba(59, 130, 246, 0.28);
+  background: rgba(80, 124, 189, 0.16);
+  color: #7ca4df;
+  border: 1px solid rgba(80, 124, 189, 0.32);
 }
 </style>
 
