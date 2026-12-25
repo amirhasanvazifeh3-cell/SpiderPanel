@@ -119,7 +119,16 @@ app.add_middleware(
 )
 
 # ── Persistence ───────────────────────────────────────────────────────────────
-DATA_DIR = Path(os.environ.get("DATA_DIR", "/data"))
+_raw_data_dir = Path(os.environ.get("DATA_DIR", "/data"))
+try:
+    _raw_data_dir.mkdir(parents=True, exist_ok=True)
+    _test_f = _raw_data_dir / ".write_test"
+    _test_f.write_text("ok", encoding="utf-8")
+    _test_f.unlink(missing_ok=True)
+    DATA_DIR = _raw_data_dir
+except Exception:
+    DATA_DIR = Path("./data")
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
 DATA_FILE = DATA_DIR / "spider_state.json"
 SAVE_LOCK = asyncio.Lock()
 
