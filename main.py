@@ -3886,7 +3886,7 @@ async def deployment_ui_fixes(request: Request, call_next):
             bridge = None
         if bridge is not None:
             return bridge
-        return RedirectResponse("/spider", status_code=307)
+        return RedirectResponse("/dashboard", status_code=307)
     response = await call_next(request)
     content_type = response.headers.get("content-type", "")
     if "text/html" not in content_type:
@@ -4492,7 +4492,7 @@ async def link_page(uuid: str, request: Request):
     headers = {
         "profile-title": quote(username),
         "profile-update-interval": "12",
-        "support-url": "https://t.me/spider_vpn1",
+        "support-url": "",
         # Standard subscription-userinfo header: lets clients (v2rayNG, Clash,
         # Hiddify, …) show the real used/total/expiry straight from the
         # panel's own numbers instead of guessing.
@@ -4661,7 +4661,7 @@ async def sub_group_subscription(uuid_key: str, request: Request):
         media_type="text/plain",
         headers={
             "profile-title": quote(sub["name"]),
-            "support-url": "https://t.me/spider_vpn1",
+            "support-url": "",
             "profile-update-interval": "12",
         }
     )
@@ -7535,14 +7535,14 @@ app.mount("/static", StaticFiles(directory=_STATIC_DIR), name="static")
 @app.get("/login", response_class=HTMLResponse)
 async def login_page(request: Request):
     if await is_valid_session(request.cookies.get(SESSION_COOKIE)):
-        return RedirectResponse(url="/spider")
+        return RedirectResponse(url="/dashboard")
     return FileResponse(_os.path.join(_STATIC_DIR, "login.html"))
 
-@app.get("/dashboard", response_class=HTMLResponse)
-async def dashboard_redirect(request: Request):
-    return RedirectResponse(url="/spider")
-
 @app.get("/spider", response_class=HTMLResponse)
+async def dashboard_redirect(request: Request):
+    return RedirectResponse(url="/dashboard")
+
+@app.get("/dashboard", response_class=HTMLResponse)
 async def spider_panel(request: Request):
     if not await is_valid_session(request.cookies.get(SESSION_COOKIE)):
         return RedirectResponse(url="/login")
@@ -7551,7 +7551,7 @@ async def spider_panel(request: Request):
 
 @app.get("/test-ws", response_class=HTMLResponse)
 async def test_ws_redirect():
-    return HTMLResponse(content="<script>location.href='/spider'</script>")
+    return HTMLResponse(content="<script>location.href='/dashboard'</script>")
 
 
 # ══════════════════════════════════════════════════════════════════════════════
